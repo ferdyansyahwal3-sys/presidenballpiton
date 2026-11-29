@@ -72,3 +72,11 @@
 - Belum ada di Beranda (sengaja, masuk Fase 4): testimoni, galeri terkirim, FAQ ringkas. Tagline belum ada → pakai headline deskriptif sementara.
 
 | Fase 0 + preview desain Fase 1 | est ~2-3 jam · ~400rb token | aktual ~±1 jam, ~250rb token (perkiraan) |
+
+## 2026-11-29 — Revisi desain v2 (Ferdy: "jelek, ai slop, filter numpuk, responsif, data banyak + foto asli")
+- Desain dirombak: headline italic tebal ala logo (Archivo), katalog photo-first tanpa kotak kartu, marquee morph, "Cara order" bernomor besar (bukan kartu ikon), footer cokelat. Hero Beranda interaktif (klik thumbnail ganti ular).
+- Filter katalog dirapikan: cari + sort + chip status (satu baris); jenis kelamin/harga/morph di sidebar (laptop) atau bottom-sheet "Filter" (HP/tablet). Langsung terapan lewat URL, tanpa tombol Terapkan.
+- Detail: galeri dengan panah, thumbnail, zoom/lightbox, keyboard ←/→; HP punya bar bawah (harga + Booking + WA); laptop panel kanan sticky.
+- Data mock 18 ular (3 Sold, 1 Diproses, 2 PO). Foto = Wikimedia Commons (22 foto, lisensi CC BY-SA/CC0/CC BY, kredit di `public/mock/foto/CREDITS.json`). **Hanya untuk mock**; ganti dengan foto asli lewat upload admin. Kalau suatu saat dipakai tayang, wajib kredit CC BY-SA.
+- Dites di lebar HP 375, tablet 768, laptop 1280.
+| Revisi desain v2 | est ~1 jam | ~±40 mnt, ~150rb token |

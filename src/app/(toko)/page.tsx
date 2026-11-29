@@ -1,84 +1,82 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Search, ShoppingBag, Truck, ShieldCheck, Utensils, Sprout } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { repo } from "@/lib/data/repo";
 import { computeStatus } from "@/lib/status";
 import { waLinkGeneral } from "@/lib/wa";
+import { gram, JK_LABEL } from "@/lib/format";
 import { SnakeCard } from "@/components/toko/SnakeCard";
+import { HeroPicker } from "@/components/toko/HeroPicker";
 
 const STEPS = [
-  { Icon: Search, t: "Pilih ular", d: "Lihat foto, video, harga, dan status tiap ular." },
-  { Icon: ShoppingBag, t: "Order atau booking", d: "Beli langsung, atau booking dengan DP 30–90%." },
-  { Icon: Truck, t: "Transfer lalu terima", d: "Transfer manual, kami kirim dan kabari lewat WA." },
+  ["Pilih ular", "Foto, harga, berat, dan status ada di satu halaman."],
+  ["Order atau booking", "Beli langsung, atau booking dengan DP 30–90%."],
+  ["Transfer, kami kirim", "Transfer manual, kabar pengiriman lewat WhatsApp."],
 ];
-const PERKS = [
-  { Icon: Sprout, t: "Captive bred", d: "Hasil breeding sendiri, bukan tangkapan alam." },
-  { Icon: ShieldCheck, t: "Garansi hidup", d: "Ular sampai dalam kondisi sehat." },
-  { Icon: Utensils, t: "Makan rutin", d: "Status makan jelas di tiap halaman ular." },
-];
+const FACTS = ["Captive bred", "Garansi hidup", "Makan rutin", "Kirim ke seluruh Indonesia"];
 
 export default async function Beranda() {
-  const [all, { wa }] = await Promise.all([repo.listSnakes({ sort: "terbaru" }), repo.getSettings()]);
-  const ready = all.filter((s) => computeStatus(s) === "ready").slice(0, 4);
+  const [all, { wa }, morphs] = await Promise.all([repo.listSnakes({ sort: "terbaru" }), repo.getSettings(), repo.listMorphs()]);
+  const ready = all.filter((s) => computeStatus(s) === "ready");
+  const hero = ready.slice(0, 5).map((s) => ({
+    slug: s.slug, nama: s.nama, morph: s.morph, harga: s.harga, foto: s.media[0]?.url ?? "",
+    info: `${s.nama} · ${JK_LABEL[s.jenis_kelamin]} · ${gram(s.berat_gram)}`,
+  }));
+  const strip = [...morphs, ...morphs];
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-12 pt-10 sm:px-6 lg:grid-cols-2 lg:pt-16">
+      <section className="mx-auto grid max-w-7xl items-center gap-8 px-4 pb-10 pt-6 sm:px-6 sm:pt-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:px-8 lg:pt-14">
         <div className="rise space-y-6">
-          <p className="inline-block rounded-full border border-line bg-cream-soft px-3 py-1 text-sm font-semibold text-brown-soft">Ball python pilihan</p>
-          <h1 className="text-5xl font-extrabold sm:text-6xl">Ular sehat, jinak, dan jelas riwayatnya.</h1>
-          <p className="max-w-md text-lg text-brown-soft">Semua detail ada di satu halaman: harga, berat, usia, foto, dan video. Tanpa tanya &ldquo;masih ready?&rdquo; berulang.</p>
+          <p className="text-sm font-bold uppercase tracking-widest text-caramel">{ready.length} ular ready sekarang</p>
+          <h1 className="display text-[clamp(3rem,9vw,6.5rem)]">Pilih ular<br />yang kamu mau.</h1>
+          <p className="max-w-md text-lg text-brown-soft">Semua jelas di satu halaman. Ular yang sudah laku tetap kami simpan sebagai arsip.</p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/katalog" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brown px-6 font-semibold text-cream transition-colors hover:bg-caramel">
+            <Link href="/katalog" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brown px-7 font-bold text-cream transition-colors hover:bg-caramel">
               Lihat katalog <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <a href={waLinkGeneral(wa)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-brown px-6 font-semibold transition-colors hover:bg-cream-deep">
-              <MessageCircle size={18} aria-hidden="true" /> Tanya lewat WA
+            <a href={waLinkGeneral(wa)} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center rounded-full border-2 border-brown px-7 font-bold transition-colors hover:bg-brown hover:text-cream">
+              Tanya WA
             </a>
           </div>
         </div>
-        <div className="rise relative aspect-[4/3] overflow-hidden rounded-[28px] border border-line bg-cream" style={{ ["--i" as string]: 2 }}>
-          <Image src="/brand/logo-lockup.png" alt="Logo Presiden Ball Phyton" fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-contain p-6" />
-        </div>
+        <div className="rise" style={{ ["--i" as string]: 2 }}><HeroPicker items={hero} /></div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="mb-6 flex items-end justify-between gap-4">
-          <h2 className="text-3xl font-bold">Ready terbaru</h2>
-          <Link href="/katalog" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline">Semua ular <ArrowRight size={16} aria-hidden="true" /></Link>
+      <div className="overflow-hidden border-y border-brown py-3" aria-hidden="true">
+        <div className="marquee flex w-max gap-8 whitespace-nowrap">
+          {strip.map((m, i) => (
+            <span key={i} className="display text-3xl text-transparent [-webkit-text-stroke:1.5px_var(--brown)] sm:text-4xl">{m} <span className="text-caramel [-webkit-text-stroke:0]">✦</span></span>
+          ))}
+        </div>
+      </div>
+
+      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <h2 className="text-4xl sm:text-5xl">Ready terbaru</h2>
+          <Link href="/katalog" className="inline-flex min-h-11 items-center gap-1 text-sm font-bold underline underline-offset-4">Semua ular <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         {ready.length ? (
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-            {ready.map((s, i) => <SnakeCard key={s.id} snake={s} index={i} />)}
+          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">
+            {ready.slice(0, 8).map((s, i) => <SnakeCard key={s.id} snake={s} index={i} />)}
           </div>
         ) : (
-          <p className="rounded-[var(--radius-card)] border border-dashed border-line p-8 text-center text-brown-soft">Belum ada ular ready. Cek lagi sebentar lagi, atau tanya lewat WA.</p>
+          <p className="rounded-2xl border border-dashed border-line p-10 text-center text-brown-soft">Belum ada ular ready. Tanya lewat WA untuk info terbaru.</p>
         )}
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <h2 className="mb-6 text-3xl font-bold">Cara order</h2>
-        <ol className="grid gap-4 sm:grid-cols-3">
-          {STEPS.map(({ Icon, t, d }, i) => (
-            <li key={t} className="rise rounded-[var(--radius-card)] border border-line bg-cream-soft p-6" style={{ ["--i" as string]: i }}>
-              <span className="mb-4 flex size-11 items-center justify-center rounded-full bg-brown text-cream"><Icon size={20} aria-hidden="true" /></span>
-              <p className="text-sm font-semibold text-brown-soft">Langkah {i + 1}</p>
-              <h3 className="text-xl font-bold">{t}</h3>
-              <p className="mt-1 text-brown-soft">{d}</p>
+      <section id="cara-order" className="mx-auto max-w-7xl scroll-mt-20 px-4 pt-24 sm:px-6 lg:px-8">
+        <h2 className="mb-8 text-4xl sm:text-5xl">Cara order</h2>
+        <ol className="border-t border-brown">
+          {STEPS.map(([t, d], i) => (
+            <li key={t} className="grid grid-cols-[auto_1fr] items-baseline gap-x-5 border-b border-brown py-6 sm:grid-cols-[8rem_1fr_1.2fr] sm:gap-x-8">
+              <span className="display text-5xl text-caramel sm:text-7xl">0{i + 1}</span>
+              <h3 className="text-2xl sm:text-3xl">{t}</h3>
+              <p className="col-span-2 mt-1 text-brown-soft sm:col-span-1 sm:mt-0">{d}</p>
             </li>
           ))}
         </ol>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="grid gap-6 rounded-[28px] bg-brown p-8 text-cream sm:grid-cols-3 sm:p-10">
-          {PERKS.map(({ Icon, t, d }) => (
-            <div key={t} className="space-y-2">
-              <Icon size={26} aria-hidden="true" className="text-[#e7b878]" />
-              <h3 className="text-xl font-bold">{t}</h3>
-              <p className="text-[#e9d7bb]">{d}</p>
-            </div>
-          ))}
-        </div>
+        <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-lg font-bold">
+          {FACTS.map((f) => <li key={f} className="flex items-center gap-2"><span className="size-2 rounded-full bg-olive" aria-hidden="true" />{f}</li>)}
+        </ul>
       </section>
     </>
   );

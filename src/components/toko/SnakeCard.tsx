@@ -10,23 +10,18 @@ export function SnakeCard({ snake, index = 0 }: { snake: Snake; index?: number }
   const sold = status === "sold";
   const cover = snake.media[0];
   return (
-    <Link
-      href={`/ular/${snake.slug}`}
-      className="group rise block overflow-hidden rounded-[var(--radius-card)] border border-line bg-cream-soft transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-12px_rgb(50_24_1/0.35)]"
-      style={{ ["--i" as string]: index }}
-    >
-      <div className="relative aspect-square overflow-hidden bg-cream-deep">
-        {cover && <SnakeImage src={cover.url} alt={`${snake.nama}, ${snake.morph}`} sold={sold} />}
-        <StatusBadge status={status} className="absolute left-3 top-3" />
+    <Link href={`/ular/${snake.slug}`} className="group rise block" style={{ ["--i" as string]: Math.min(index, 8) }}>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-cream-deep">
+        {cover && <SnakeImage src={cover.url} alt={`${snake.morph} ${snake.nama}`} sold={sold} />}
+        <StatusBadge status={status} className="absolute left-2.5 top-2.5" />
       </div>
-      <div className="space-y-1 p-4">
-        <p className="text-sm text-brown-soft">
-          {JK_LABEL[snake.jenis_kelamin]} · {gram(snake.berat_gram)}
-        </p>
-        <h3 className="text-lg font-bold">{snake.morph}{snake.het_info ? ` ${snake.het_info}` : ""}</h3>
-        <p className="text-sm text-brown-soft">{snake.nama}</p>
-        <p className={`price pt-1 text-lg font-bold ${sold ? "text-sold line-through decoration-1" : "text-caramel"}`}>
-          {rupiah(snake.harga)}
+      <div className="pt-3">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="min-w-0 truncate text-lg font-extrabold not-italic sm:text-xl">{snake.morph}</h3>
+          <p className={`price shrink-0 text-base font-bold ${sold ? "text-sold line-through" : "text-caramel"}`}>{rupiah(snake.harga)}</p>
+        </div>
+        <p className="truncate text-sm text-brown-soft">
+          {snake.nama} · {JK_LABEL[snake.jenis_kelamin]} · {gram(snake.berat_gram)}
         </p>
       </div>
     </Link>

@@ -41,10 +41,18 @@ body {
 }
 h1, h2, h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
   text-wrap: balance;
 }
+.display { font-family: var(--font-display); font-style: italic; font-weight: 900; letter-spacing: -0.04em; line-height: 0.92; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 :focus-visible {
   outline: 3px solid var(--caramel);
   outline-offset: 3px;
@@ -64,7 +72,7 @@ h1, h2, h3 {
   animation-delay: calc(var(--i, 0) * 45ms);
 }
 @media (prefers-reduced-motion: reduce) {
-  .rise { animation: none; }
+  .rise, .marquee { animation: none; }
   html { scroll-behavior: auto; }
   * { transition-duration: 0.01ms !important; }
 }
