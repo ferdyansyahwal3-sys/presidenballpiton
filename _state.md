@@ -61,3 +61,14 @@
 
 ## Waktu & token (lanjutan)
 | Fase 0+1 | est ~2-3 jam · ~400rb token (tebakan) · kuota saat mulai: 5 jam 9% / mingguan 42% | ~ |
+
+## 2026-11-29 — Fase 0 selesai, Fase 1 tahap preview desain (MENUNGGU ACC DESAIN)
+- Fase 0 beres: ARSITEKTUR.md, Next.js 16 + Tailwind v4 + Better Auth/pg/supabase-js terpasang, tema dari logo (krem #FFF1DD, cokelat #321801, aksen 1 karamel #A8651F, aksen 2 zaitun #5F6232), font Bricolage Grotesque + DM Sans, lapisan `src/lib/data` (repo → mock), `computeStatus`, `waLinkForSnake`, SQL `supabase/migrations/0001_schema.sql` + `0002_seed_regions.sql` (38 provinsi + penanda Jawa/Luar Jawa), `.env.example` (GEMINI_API_KEY kosong).
+- Preview jalan: Beranda `/`, Katalog `/katalog` (filter/cari/sort via URL), Detail `/ular/[slug]` (Order/Booking nonaktif, Diskusi WA aktif, Sold grayscale tetap tampil). Gambar = ilustrasi placeholder, data = 8 ular palsu.
+- Commit 291a1a7, sudah push ke https://github.com/ferdyansyahwal3-sys/presidenballpiton.git (branch main). Tidak deploy.
+- Dev server: `preview_start pbp-dev` (port 3200, entri di Skill Coding/.claude/launch.json).
+- **Catatan Next 16:** `cacheComponents` dimatikan (sengaja, biar halaman dinamis tanpa ribet Suspense); `params`/`searchParams` itu Promise.
+- Sisa Fase 1 setelah acc desain: admin minimal (login Better Auth, form ular + upload), animasi polish, tes. Admin di mode mock pakai `ADMIN_DEV_BYPASS`; login asli + upload nyata butuh Supabase tersambung.
+- Belum ada di Beranda (sengaja, masuk Fase 4): testimoni, galeri terkirim, FAQ ringkas. Tagline belum ada → pakai headline deskriptif sementara.
+
+| Fase 0 + preview desain Fase 1 | est ~2-3 jam · ~400rb token | aktual ~±1 jam, ~250rb token (perkiraan) |
