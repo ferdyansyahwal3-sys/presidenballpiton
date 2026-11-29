@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, DM_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const display = Archivo({ subsets: ["latin"], variable: "--font-bricolage", weight: ["700", "800", "900"], style: ["normal", "italic"] });
-const sans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans-pj", weight: ["400", "500", "600", "700", "800"] });
 
 export const metadata: Metadata = {
   title: { default: "Presiden Ball Phyton", template: "%s · Presiden Ball Phyton" },
@@ -13,7 +12,7 @@ export const viewport: Viewport = { themeColor: "#fff1dd" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${display.variable} ${sans.variable}`}>
+    <html lang="id" className={sans.variable}>
       <body className="min-h-dvh">{children}</body>
     </html>
   );

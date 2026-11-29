@@ -6,10 +6,10 @@ export default async function TokoLayout({ children }: { children: React.ReactNo
   const { wa } = await repo.getSettings();
   return (
     <>
-      <a href="#utama" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brown focus:px-4 focus:py-2 focus:text-cream">Lewati ke konten</a>
+      <a href="#utama" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-logo-cream">Lewati ke konten</a>
       <SiteHeader wa={wa} />
       <main id="utama">{children}</main>
-      <SiteFooter />
+      <SiteFooter wa={wa} />
     </>
   );
 }

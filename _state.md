@@ -80,3 +80,9 @@
 - Data mock 18 ular (3 Sold, 1 Diproses, 2 PO). Foto = Wikimedia Commons (22 foto, lisensi CC BY-SA/CC0/CC BY, kredit di `public/mock/foto/CREDITS.json`). **Hanya untuk mock**; ganti dengan foto asli lewat upload admin. Kalau suatu saat dipakai tayang, wajib kredit CC BY-SA.
 - Dites di lebar HP 375, tablet 768, laptop 1280.
 | Revisi desain v2 | est ~1 jam | ~±40 mnt, ~150rb token |
+
+## 2026-11-29 — Desain v3 (Ferdy tolak v2: "jelek, kaya AI"; kasih 5 referensi toko)
+- Referensi: Atlete Trend/SoleX (sneaker), TechNova (iPhone), Hollis (body care), Trendora (hoodie hijau). Ciri yang dipakai: font sans bersih (Plus Jakarta Sans, bukan miring tebal), kartu putih + tile foto di latar lembut, hero banner gelap + kartu mengambang, baris kepercayaan 4 ikon, filter putih dengan angka per opsi, status sebagai chip kecil, ular Sold greyed, footer gelap.
+- Palet: dasar logo (krem #FFF1DD → latar #F5EEE1, cokelat #2C1603 untuk teks/tombol) + aksen 1 hijau zaitun #3F6B3A (Ready, band sage #E3EAD6) + aksen 2 oranye #E5772F (kartu hero, badge booking, dot aktif). Logo dibuat transparan (ink + krem) di public/brand.
+- Beranda baru: hero banner interaktif, trust row, "Cari berdasarkan morph" (foto), Ready terbaru, banner booking DP 30%, Cara order band hijau. Katalog ala Hollis (breadcrumb, cari + sort, chip status ber-angka, sidebar filter ber-angka, bottom-sheet di HP). Detail: tile galeri putih + kartu info.
+- Catatan teknis: HARGA dipindah ke src/lib/filters.ts (konstanta dari file "use client" tidak bisa dipakai server component). Kalau CSS terlihat basi, hapus .next dan restart dev server.

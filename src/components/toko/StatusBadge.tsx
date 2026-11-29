@@ -1,17 +1,16 @@
 import type { SnakeStatus } from "@/lib/data/types";
 import { STATUS_LABEL } from "@/lib/status";
 
-const DOT: Record<SnakeStatus, string> = {
-  ready: "bg-olive",
-  ditahan: "bg-caramel",
-  po: "bg-brown ring-2 ring-cream ring-offset-0",
-  sold: "bg-sold",
+const STYLE: Record<SnakeStatus, string> = {
+  ready: "bg-sage text-olive",
+  ditahan: "bg-amber-soft text-[#a24a12]",
+  po: "bg-ink text-logo-cream",
+  sold: "bg-[#e4ddd2] text-ink-soft",
 };
 
 export function StatusBadge({ status, className = "" }: { status: SnakeStatus; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full bg-cream/95 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-brown shadow-sm ${className}`}>
-      <span className={`size-2 rounded-full ${DOT[status]}`} aria-hidden="true" />
+    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold ${STYLE[status]} ${className}`}>
       {STATUS_LABEL[status]}
     </span>
   );
